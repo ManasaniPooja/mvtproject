@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="text-center text-primary mb-4">Student List</h2>
+
+<div class="text-end mb-3">
+    <a href="/add/" class="btn btn-success">+ Add Student</a>
+</div>
+
+<table class="table table-bordered table-hover shadow">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Marks</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for s in students %}
+        <tr>
+            <td>{{ s.id }}</td>
+            <td>{{ s.name }}</td>
+            <td>{{ s.email }}</td>
+            <td>{{ s.marks }}</td>
+            <td>
+                <a href="/update/{{ s.id }}" class="btn btn-warning btn-sm">Edit</a>
+                <a href="/view/{{ s.id }}" class="btn btn-info btn-sm">View</a>
+                <a href="/delete/{{ s.id }}" class="btn btn-danger btn-sm"
+                   onclick="return confirm('Are you sure to delete?')">
+                   Delete
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

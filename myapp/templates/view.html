@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow p-4">
+
+            <h3 class="text-center text-info mb-3">Student Details</h3>
+
+            <p><strong>ID:</strong> {{ student.id }}</p>
+            <p><strong>Name:</strong> {{ student.name }}</p>
+            <p><strong>Email:</strong> {{ student.email }}</p>
+            <p><strong>Marks:</strong> {{ student.marks }}</p>
+
+            <a href="/" class="btn btn-secondary w-100">Back</a>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}
